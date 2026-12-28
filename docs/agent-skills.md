@@ -84,7 +84,7 @@ Desktop                                        Mobile
 
 - The list shows 30 skills at first. "Show all" opens the rest. A search or topic shows every match.
 - The panel sticks below the header on wide screens. On phones a bar at the bottom links to it once something is ticked.
-- The heading fits one line on wide screens, so search and the download button show without scrolling.
+- The heading fits one line on wide screens, so search, topics and the tool choice show without scrolling.
 - Each row has two controls only: a checkbox and a link to the detail page.
 - WCAG 2.2 AA: real checkboxes and radios, 44px targets, visible focus, and spoken updates for result count and download status.
 
@@ -171,3 +171,26 @@ Each one says what happened and what to do.
 ### Translation notes
 
 Skill names, folder paths and file names stay in English. "Tick" may need "select" in some languages. Buttons need room for about 40% more text.
+
+## 5. Checks
+
+Run on 28 December 2026 against a clean production build, in Chromium on Node 22, with 199 skills from commit `02e3bc0` of `darkweb19/skills`.
+
+| Check | Result |
+| --- | --- |
+| Lint, types and 15 unit tests | Pass |
+| `tests/agent-skills-browser.cjs`: search, topics, selection, ZIP for all five tools, errors, no JavaScript, redirects, 375px and 320px | Pass |
+| `redesign`, `refinements`, `navigation-polish`, `portfolio-polish` and `projects` browser suites | Pass |
+| axe, WCAG A and AA plus best practice, on the list and two detail pages at 375, 768 and 1440px | 0 issues |
+| ZIP of all 199 skills compared with a GitHub checkout | Same files, same bytes (5.7 MB) |
+| `scroll` browser suite | Fails at its project window check. The same check fails on `main` before this work. |
+
+Not checked: screen readers, Safari, Firefox, a real phone, 200% zoom, a real GitHub outage, the timed refresh after a push, Node 24, and a real deployment. The usability test in section 2 has not been run.
+
+Run the browser test against a running site:
+
+```bash
+TOOLKIT_BASE_URL=http://localhost:3000 node tests/agent-skills-browser.cjs
+```
+
+It also reads `CHROMIUM_PATH` and `PLAYWRIGHT_MODULE`.
