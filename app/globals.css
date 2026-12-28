@@ -13,7 +13,7 @@
 	--color-text-primary: #17233b;
 	--color-text-muted: #526075;
 	--color-text-dim: #5b677b;
-	/* Compatibility aliases for established toolkit and article components. */
+	/* Compatibility aliases for established article components. */
 	--color-coffee: var(--color-brand);
 	--color-espresso: var(--color-brand-deep);
 	--color-mocha: var(--color-text-muted);
@@ -2079,9 +2079,10 @@ textarea {
 .hero-name { text-shadow: 0 2px 12px #0004; }
 @media (forced-colors: active) { .hero-name { text-shadow: none; } }
 
-/* Reserve space for the Lab's mobile selection actions, including footer focus. */
-@media (max-width: 760px) {
-	body:has([data-lab-mobile-selection]) { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+/* Reserve space for the Agent skills selection bar, including footer focus. */
+@media (max-width: 900px) {
+	html:has([data-agent-skills-bar]) { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+	body:has([data-agent-skills-bar]) { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 }
 
 .browser-preview-notice { margin: 0; padding: 12px 20px; border-bottom: 1px solid var(--color-glass-border); background: var(--color-bg-2); color: var(--color-text-primary); font-size: 13px; line-height: 1.6; }

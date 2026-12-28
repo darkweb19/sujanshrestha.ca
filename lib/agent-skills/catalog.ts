@@ -27,7 +27,7 @@ const SLUG_TOPICS: [string, RegExp][] = [
 	["Cloud & operations", /aws|azure|gcp|docker|kubernetes|terraform|devops|ci-cd|observability|^slo-|chaos|runbook|incident|ms365/],
 	["AI & data", /agent|llm|prompt|^rag-|^ai-|-ml-|-data-|^data-|computer-vision|claude|self-|autoresearch|deep-research|mcp|skill(?!s)|hallucination/],
 	["Product", /product|experiment|senior-pm|competitive|grill-me/],
-	["Leadership", /interview|andreessen/],
+	["Leadership", /interview|andreessen|deep-work/],
 	["Business & finance", /business|financ|revenue|sales|contract|market-research|pricing|investment/],
 	["Engineering", /engineer|senior-|api|code|coder|database|sql|qa|tdd|git|monorepo|tech-|changelog|fix|browser|screenshot|email-template|migration|performance|pr-review|stripe|tc-tracker|ship-gate|spec-|feature-flags|adversarial-reviewer/],
 ];
@@ -94,6 +94,7 @@ export function toDetail(snapshot: Snapshot, slug: string): SkillDetail | null {
 }
 
 // Only these small results go into Next's data cache. The archive is too big for it.
+// Cached data outlives a deploy, so rename the keys if the shape of the data changes.
 const options = { revalidate: REVALIDATE_SECONDS, tags: ["agent-skills"] };
 
 export const getCatalog: () => Promise<Catalog> = unstable_cache(
