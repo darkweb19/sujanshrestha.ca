@@ -28,6 +28,28 @@ const nextConfig: NextConfig = {
 				destination: "/blogs",
 				permanent: true,
 			},
+			// Links copied from the old Skills Lab now go to the file on GitHub.
+			{
+				source: "/lab/skills/:slug([a-z0-9-]+)/skills.md",
+				destination: "https://raw.githubusercontent.com/darkweb19/skills/main/:slug/SKILL.md",
+				permanent: true,
+			},
+			{
+				source: "/lab",
+				destination: "/agents-skill",
+				permanent: true,
+			},
+			{
+				source: "/lab/:path*",
+				destination: "/agents-skill",
+				permanent: true,
+			},
+			// The likely misspelling.
+			{
+				source: "/agent-skills",
+				destination: "/agents-skill",
+				permanent: true,
+			},
 		];
 	},
 };

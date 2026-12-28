@@ -28,7 +28,7 @@ export default function Footer() {
 					<Link href="/#home">Home</Link>
 					<Link href="/#projects">Projects</Link>
 					<Link href="/blogs">Blog</Link>
-					<Link href="/lab/codex">Lab</Link>
+					<Link href="/agents-skill">Agent skills</Link>
 					<a
 						href="https://github.com/darkweb19"
 						target="_blank"
