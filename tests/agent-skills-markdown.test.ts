@@ -43,9 +43,10 @@ test("points table of contents links at their headings", async () => {
 	assert.match(html, /href="#user-content-fn-1"/);
 });
 
-test("highlights code, accepts unknown languages and makes pre focusable", async () => {
-	const html = await render("```js\nconst a = 1;\n```\n\n```dot\ndigraph {}\n```\n");
+test("highlights code, accepts unknown languages and makes scrolling parts focusable", async () => {
+	const html = await render("```js\nconst a = 1;\n```\n\n```dot\ndigraph {}\n```\n\n| a |\n| - |\n| b |\n");
 	assert.equal(html.match(/<pre tabindex="0">/g)?.length, 2);
+	assert.match(html, /<table tabindex="0">/);
 	assert.match(html, /hljs-keyword/);
 	assert.match(html, /digraph \{\}/);
 });

@@ -87,7 +87,10 @@ function rehypeSkill({ slug }: { slug: string }) {
 			const heading = /^h([1-6])$/.exec(node.tagName ?? "");
 			if (heading) node.tagName = `h${Math.min(Number(heading[1]) + 1, 6)}`;
 
-			if (node.tagName === "pre") (node.properties ??= {}).tabIndex = 0;
+			// Both can scroll sideways, so the keyboard has to reach them.
+			if (node.tagName === "pre" || node.tagName === "table") {
+				(node.properties ??= {}).tabIndex = 0;
+			}
 
 			if (node.tagName === "a" && typeof node.properties?.href === "string") {
 				setHref(node, node.properties.href);
