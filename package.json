@@ -9,7 +9,7 @@
     "lint": "eslint",
     "test": "tsx --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "test:e2e": "node tests/redesign-browser.cjs"
+    "test:e2e": "node tests/redesign-browser.cjs && node tests/agent-skills-browser.cjs"
   },
   "dependencies": {
     "fflate": "^0.8.3",
