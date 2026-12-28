@@ -5,7 +5,7 @@ const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/opt/codex/cua_node/lib/node_modules/playwright');
 const baseURL = process.env.TOOLKIT_BASE_URL || 'http://127.0.0.1:3001';
 const artifacts = process.env.POLISH_ARTIFACTS || path.join(process.cwd(), 'work/polish');
-const routes = ['/', '/blogs', '/blogs/reverse-proxy-ssrf-cannon', '/blogs/supabase-unlimited-free', '/lab/codex', '/not-a-published-route'];
+const routes = ['/', '/blogs', '/blogs/reverse-proxy-ssrf-cannon', '/blogs/supabase-unlimited-free', '/agents-skill', '/not-a-published-route'];
 (async () => {
  fs.mkdirSync(artifacts, {recursive:true});
  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium',args:['--no-sandbox']});
@@ -28,7 +28,7 @@ const routes = ['/', '/blogs', '/blogs/reverse-proxy-ssrf-cannon', '/blogs/supab
    assert.equal(await page.locator('html').evaluate(e=>getComputedStyle(e).colorScheme),'light');
    await page.emulateMedia({colorScheme:'light'});
   }
-  checks.push('Home, writing, both articles, Lab and 404 fit 320/375/768/1440px and retain coherent light appearance under both OS preferences');
+  checks.push('Home, writing, both articles, Agent skills and 404 fit 320/375/768/1440px and retain coherent light appearance under both OS preferences');
   await page.goto(baseURL);
   await page.getByRole('navigation',{name:'Primary',exact:true}).getByRole('link',{name:'Projects',exact:true}).click();
   await page.waitForFunction(()=>{const h=document.querySelector('.site-header').getBoundingClientRect();const s=document.querySelector('#projects').getBoundingClientRect();return h.top===0&&s.top>=h.bottom&&s.top<h.bottom+100;});
@@ -93,7 +93,7 @@ const routes = ['/', '/blogs', '/blogs/reverse-proxy-ssrf-cannon', '/blogs/supab
   checks.push('Short/zoom-equivalent layout and forced-colors focus remain usable');
   for(const route of routes.slice(0,5)) {
    await page.setViewportSize({width:375,height:844});await page.goto(baseURL+route);
-   await page.addScriptTag({path:'/workspace/qa-tools/node_modules/axe-core/axe.min.js'});
+   await page.addScriptTag({path:process.env.AXE_MODULE || '/workspace/qa-tools/node_modules/axe-core/axe.min.js'});
    const results=await page.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}});return r.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}));});
    assert.deepEqual(results,[],route+' narrow axe scan');
    await page.screenshot({path:path.join(artifacts,`polish-${route==='/'?'home':route.replaceAll('/','-')}-375.png`),fullPage:true});
