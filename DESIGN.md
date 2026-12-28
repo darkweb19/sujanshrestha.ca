@@ -37,27 +37,27 @@ spacing:
 
 ## Overview
 
-A personal engineering portfolio for prospective collaborators and employers, with a practical Skills Lab for developers. English, international audience; Toronto is the actual location. The owner’s 2026-10-23 request supersedes the earlier monochrome preference and always-visible homepage prose. The accepted portrait/type composition continues in a color proof studio direction. Facts and published content remain available through summaries, disclosures and project exploration; see `docs/content-baseline.md`.
+A personal engineering portfolio for prospective collaborators and employers, with a practical agent skills page for developers. English, international audience; Toronto is the actual location. The owner’s 2026-10-23 request supersedes the earlier monochrome preference and always-visible homepage prose. The accepted portrait/type composition continues in a color proof studio direction. Facts and published content remain available through summaries, disclosures and project exploration; see `docs/content-baseline.md`.
 
 The chosen direction is a personal studio folio: expressive, tightly spaced name typography, the supplied sculptural S monogram, an honest portrait, and a work index with concise project summaries and full details on demand. Two alternatives and critique live in `docs/design-directions.md`. The lead selects the folio because name, real work, and chronology remain the strongest evidence of an individual engineer. Avoid decorative terminal UI, fake metrics, repeated marketing cards and repeated scroll-reveal animations. The owner explicitly authorizes a photographic gradient/blur treatment for the hero; it is not a general glass-surface theme. The latest owner feedback replaces the silhouette crop with a full-width photographic background and restrained directional gradient.
 
 ## Colors
 
-`app/globals.css` is the canonical runtime source. Frontmatter records its normative palette. Mapping: background → `--color-bg-0`, surface → `--color-bg-1`, subtle → `--color-bg-2`, primary → `--color-coffee` (legacy compatibility alias), accent → `--color-espresso`, text → `--color-text-primary`, muted → `--color-text-muted`, dim → `--color-text-dim`. Additional expressive tokens: lilac → `--color-lilac`, peach → `--color-peach`, mint → `--color-mint`; primary also maps to `--color-brand`, accent to `--color-brand-deep`. Legacy coffee/beige names resolve to these semantic values; new components use semantic portfolio classes or text/background tokens. There is one theme for portfolio, writing, and Lab. Colored surfaces use ink text; muted text belongs on white/cool-white surfaces. Error text remains dark red with textual explanation. Focus is a 2px cobalt outline with 4px offset on light surfaces; the ink contact section and photographic hero use white outlines.
+`app/globals.css` is the canonical runtime source. Frontmatter records its normative palette. Mapping: background → `--color-bg-0`, surface → `--color-bg-1`, subtle → `--color-bg-2`, primary → `--color-coffee` (legacy compatibility alias), accent → `--color-espresso`, text → `--color-text-primary`, muted → `--color-text-muted`, dim → `--color-text-dim`. Additional expressive tokens: lilac → `--color-lilac`, peach → `--color-peach`, mint → `--color-mint`; primary also maps to `--color-brand`, accent to `--color-brand-deep`. Legacy coffee/beige names resolve to these semantic values; new components use semantic portfolio classes or text/background tokens. There is one theme for portfolio, writing, and agent skills. Colored surfaces use ink text; muted text belongs on white/cool-white surfaces. Error text remains dark red with textual explanation. Focus is a 2px cobalt outline with 4px offset on light surfaces; the ink contact section and photographic hero use white outlines.
 
 ## Typography
 
-No runtime font requests. Arial/Helvetica/system sans provides an immediately rendered neutral grotesque with a compact bold display treatment. Utility paths/source alone use SFMono-Regular/Consolas/monospace. The wordmark is the supplied SVG, not a new text logo. Homepage H1: normal-flow name lines up to 152px, -0.075em tracking, 0.9 line-height; section headings: 36–64px, -0.055em; body: 16–20px, 1.65 line-height; body controls: 14–16px; compact browser utilities: 12px with at least 44px control height. Blog prose uses a readable 72ch measure. Display type does not replace labels or hide facts. The November polish request removes the earlier decorative title halo from ordinary section/page/article/Lab headings. Balanced wrapping and crisp text lead. The photographic hero alone retains a static 0 2px 12px #0004 contrast shadow, removed in forced colors.
+No runtime font requests. Arial/Helvetica/system sans provides an immediately rendered neutral grotesque with a compact bold display treatment. Utility paths/source alone use SFMono-Regular/Consolas/monospace. The wordmark is the supplied SVG, not a new text logo. Homepage H1: normal-flow name lines up to 152px, -0.075em tracking, 0.9 line-height; section headings: 36–64px, -0.055em; body: 16–20px, 1.65 line-height; body controls: 14–16px; compact browser utilities: 12px with at least 44px control height. Blog prose uses a readable 72ch measure. Display type does not replace labels or hide facts. The November polish request removes the earlier decorative title halo from ordinary section/page/article headings. Balanced wrapping and crisp text lead. The photographic hero alone retains a static 0 2px 12px #0004 contrast shadow, removed in forced colors.
 
 ## Layout
 
 A 1200px maximum container uses 56px desktop and 24px mobile gutters. Header is an opaque, sticky 88px row (76px on phones), with a shared --header-height token and matching anchor clearance. Navigation reflects the route and explicit homepage URL fragment; it does not add a scrollspy listener. The homepage hero uses the original photograph as a full-width background, with a dark directional gradient and a static, masked blur across its lower 46% (40% on mobile). No silhouette mask, image editing, pointer parallax or separate photo block. White name/copy sit below the face in normal flow with contrast independent of photo brightness. Academics uses cool-white; Contact uses deep ink with white text, replacing their rejected pastel fields. Selected projects form an asymmetric gallery of browser windows on lilac, peach and seafoam mounts, with real screenshots or explicitly labeled authored diagrams. Full descriptions stay in SSR disclosures and project modals. Employment uses compact native disclosures with a date rail. Education uses compact reverse chronological disclosures, preserving overlapping ongoing programs. Writing uses a distinct article list. Section rhythm uses --section-space: clamp(64px, 8vw, 112px) with deliberate About/Contact exceptions. --section-heading-gap: clamp(32px, 4vw, 48px) owns the shared heading gap.
 
-At 375px: the original photo fills the hero background, with the face above normal-flow name/introduction/actions; one-column timelines and Lab panels; no horizontal page overflow. At 768px: the integrated hero scales as one canvas and actions follow the introduction; dates retain a separate rail where room allows. Wide desktop: asymmetric hero and structured project index. All content exists in initial HTML; no invisible reveal states, lazy section shells, or viewport-dependent omissions.
+At 375px: the original photo fills the hero background, with the face above normal-flow name/introduction/actions; one-column timelines and agent skills panels; no horizontal page overflow. At 768px: the integrated hero scales as one canvas and actions follow the introduction; dates retain a separate rail where room allows. Wide desktop: asymmetric hero and structured project index. All content exists in initial HTML; no invisible reveal states, lazy section shells, or viewport-dependent omissions.
 
 ## Elevation & Depth
 
-Borders and neutral surfaces establish hierarchy. Project browser windows receive a restrained ink shadow for layered depth. Modal overlays receive shadow and a dim, blurred backdrop. Global runtime tokens `--blur-hero` and `--blur-modal` own the effect strengths; ordinary title blur has been removed. Both native dialog primitives use `--blur-modal: 10px` (public modal mobile override: 6px), including Safari-prefixed backdrop support. The Lab archive is a working panel, not a simulated terminal.
+Borders and neutral surfaces establish hierarchy. Project browser windows receive a restrained ink shadow for layered depth. Modal overlays receive shadow and a dim, blurred backdrop. Global runtime tokens `--blur-hero` and `--blur-modal` own the effect strengths; ordinary title blur has been removed. The native dialog uses `--blur-modal: 10px` (mobile override: 6px), including Safari-prefixed backdrop support.
 
 ## Shapes
 
@@ -65,24 +65,9 @@ Borders and neutral surfaces establish hierarchy. Project browser windows receiv
 
 ## Components
 
-Shared shell: `Navbar`, `Footer`, global `.section-container`, `.portfolio-section`, `.section-heading`, `.action`. Portfolio sections retain server-rendered content; mobile navigation, copy-email, scheduling and project launchers are small client islands. Public Modal owns native focus/scroll behavior; project media and concise summaries remain SSR. `ToolkitPrimitives.tsx` owns Lab Button/Feedback/Dialog. Native selects intentionally accept OS popup geometry and keyboard semantics. Native modal dialogs own focus containment; close restores focus.
+Shared shell: `Navbar`, `Footer`, global `.section-container`, `.portfolio-section`, `.section-heading`, `.action`. Portfolio sections retain server-rendered content; mobile navigation, copy-email, scheduling and project launchers are small client islands. Public Modal owns native focus/scroll behavior; project media and concise summaries remain SSR. Native modal dialogs own focus containment; close restores focus.
 
-Lab data comes from SQLite through server queries and API handlers; public users browse/export, authenticated owner actions persist changes. See `UX-CONTRACT.md` for behavior and `docs/railway-sqlite.md` for permissions and persistence. Imported text is displayed as text, and script assets remain inert. Category folders are the default Lab view, styled as quiet white surfaces with cobalt folder outlines. Display-only taxonomy lives in `lib/skills-toolkit/categories.ts`; stored Markdown is unchanged. Card titles own a stretched copy-link button, while checkboxes, raw-source links and Preview remain independent controls.
-
-The November Skills Lab refinement uses the same runtime palette and typefaces;
-no global brand token changes. A compact introduction includes a package-to-agent
-diagram representing the actual workflow. The library is a white 12px panel with
-scannable rows, category folders and an explicit all-skills view. Cobalt is the
-primary export action and selection edge. The white export inspector contains a
-named selection list with independent remove actions, target harness, download,
-and disclosed archive tree. Desktop sticks below the header with internal overflow
-in short viewports; mobile uses a safe-area-aware fixed summary and reserves body
-space so footer controls remain reachable. Reading uses the same typography,
-clear heading levels, bordered code blocks and scrollable tables; exact source and
-owner editing remain available. See `docs/skills-lab-design.md` for alternatives
-and evidence. `SelectionSummary` owns named selections; `SkillMarkdown` lazily
-loads the safe React renderer. Shared primitives continue to own buttons,
-feedback and native dialogs.
+The agent skills page (`/agents-skill`) uses the same tokens, type and buttons, with one CSS module in `components/agent-skills`. Its one distinctive part is the download panel: a live folder tree of the ZIP that is also the selection list. It sticks below the header on wide screens. On phones it follows the list, and a bottom bar links to it. See `docs/agent-skills.md` for the layout and copy.
 
 ## Motion
 
@@ -94,12 +79,12 @@ The hero background is static. The former portrait pointer island and name entra
 - Keep complete project descriptions available in native disclosures and modal overviews; retain genuine content in SSR HTML.
 - Prefer direct labels and honest states over decorative metrics and claims.
 - Keep dark text on light surfaces; make keyboard focus at least as clear as hover.
-- Never execute uploaded/imported scripts or expose admin credentials to the client.
+- Never execute skill scripts or render raw HTML from a skill file.
 - Do not deploy or alter production infrastructure as part of this branch work.
 
 ## October color evolution
 
-See `docs/color-projects-direction.md` for the two concepts and explicit owner authorization. Runtime CSS remains canonical (Model B); this file mirrors values. Color is concentrated in cobalt actions and lilac/peach/seafoam project mounts; the hero is photographic, Academics neutral, and Contact ink. Lab and blogs inherit the same ink, action and focus tokens while preserving their readable white working surfaces. No new font or animation package.
+See `docs/color-projects-direction.md` for the two concepts and explicit owner authorization. Runtime CSS remains canonical (Model B); this file mirrors values. Color is concentrated in cobalt actions and lilac/peach/seafoam project mounts; the hero is photographic, Academics neutral, and Contact ink. Agent skills and blogs inherit the same ink, action and focus tokens while preserving their readable white working surfaces. No new font or animation package.
 
 | Earlier rule | New evidence | Resolution |
 | --- | --- | --- |

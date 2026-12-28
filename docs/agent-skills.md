@@ -84,6 +84,7 @@ Desktop                                        Mobile
 
 - The list shows 30 skills at first. "Show all" opens the rest. A search or topic shows every match.
 - The panel sticks below the header on wide screens. On phones a bar at the bottom links to it once something is ticked.
+- The heading fits one line on wide screens, so search and the download button show without scrolling.
 - Each row has two controls only: a checkbox and a link to the detail page.
 - WCAG 2.2 AA: real checkboxes and radios, 44px targets, visible focus, and spoken updates for result count and download status.
 
@@ -152,6 +153,7 @@ Voice: plain, short and direct. Use "skill", "ZIP", "download" and "tool" every 
 | GitHub link | View on GitHub |
 | Files heading | Files in this skill |
 | Instructions heading | What the agent reads |
+| Closed file list, more than 8 files | {n} files |
 
 ### Errors
 
@@ -162,6 +164,8 @@ Each one says what happened and what to do.
 | Download failed | The ZIP could not be prepared. Check your connection and try again. |
 | GitHub not reachable | GitHub is not responding, so skills cannot be downloaded right now. Try again in a few minutes. |
 | Skill no longer in the repository | "{skill}" is no longer in the repository. Remove it and try again. |
+| Nothing picked (direct link only) | Pick at least one skill. |
+| Unknown tool (direct link only) | Pick one of the listed tools. |
 | Copy blocked | Copying is blocked in this browser. Select the text instead. |
 
 ### Translation notes

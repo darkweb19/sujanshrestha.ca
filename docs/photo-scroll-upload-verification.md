@@ -1,5 +1,7 @@
 # Full-photo hero, restrained sections, smooth scrolling and upload discovery
 
+> The upload and database parts of this report describe the Skills Lab, which was removed in December 2026. See [agent-skills.md](agent-skills.md).
+
 The owner's follow-up requests the original full image as the hero background with a gradient blur, quieter Academics/Contact surfaces, smooth scrolling, a discoverable database upload field, fast performance and exactly three commits on `feat/redesign`.
 
 ## Result and design review
@@ -12,7 +14,7 @@ Two directions were compared: full-width dark photography (selected) and a light
 
 ## Upload field and database
 
-The file input already existed in `ImportSkills`, but its entry was hidden until authentication. The visible **Upload skills** button now explains accepted Markdown/ZIP and GitHub sources, shows owner-access status, and continues directly from owner sign-in into the actual file picker. Cancel clears that intent. Session-check failure offers retry; unconfigured deployments explain setup and link to [operations instructions](railway-sqlite.md#upload-skills-from-the-lab).
+The file input already existed in `ImportSkills`, but its entry was hidden until authentication. The visible **Upload skills** button now explains accepted Markdown/ZIP and GitHub sources, shows owner-access status, and continues directly from owner sign-in into the actual file picker. Cancel clears that intent. Session-check failure offers retry; unconfigured deployments explain setup and link to operations instructions.
 
 No database permissions were relaxed. Existing server session, exact Origin, CSRF, rate limits, archive validation and transaction rules remain authoritative. Owner browser verification used an isolated SQLite backup and ignored local fixture credentials, never production secrets. Markdown/ZIP uploads, exact supporting binary bytes, inert scripts, editing, cross-browser reload persistence and removal all passed; fixtures were cleaned up by the suite.
 
@@ -51,7 +53,5 @@ The final run meets the ≥95 Lighthouse target. Its synthetic LCP at 2.8s still
 - [Desktop hero](screenshots/home-desktop.png), [tablet hero](screenshots/home-tablet.png), [mobile hero](screenshots/home-mobile.png)
 - [Academics](screenshots/academics-desktop.png), [mobile Academics](screenshots/academics-mobile.png)
 - [Contact](screenshots/contact-desktop.png), [mobile Contact](screenshots/contact-mobile.png)
-- [Lab upload entry](screenshots/lab-desktop.png), [mobile Lab](screenshots/lab-mobile.png)
-- [Authenticated file field](screenshots/skills-upload-desktop.png), [mobile file field](screenshots/skills-upload-mobile.png)
 
 Lead sign-off covers the photographic composition, quieter lower sections, tested native-input exceptions and secure upload discovery. The live API deployment prerequisite is explicit.
