@@ -62,12 +62,12 @@ const baseURL = process.env.TOOLKIT_BASE_URL || 'http://127.0.0.1:3001';
   assert.equal(await shortMenu.getByRole('link', { name: 'Contact', exact: true }).evaluate(node => node === document.activeElement), true);
 
   await page.setViewportSize({ width: 375, height: 700 });
-  await shortMenu.getByRole('link', { name: 'Lab', exact: true }).focus();
+  await shortMenu.getByRole('link', { name: 'Agent skills', exact: true }).focus();
   await page.setViewportSize({ width: 1024, height: 700 });
   await page.waitForFunction(() => document.querySelector('button[aria-label="Toggle menu"]')?.getAttribute('aria-expanded') === 'false');
-  const lab = page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Lab', exact: true });
-  await page.waitForFunction(() => document.activeElement?.getAttribute('data-nav-link') === 'Lab');
-  assert.equal(await lab.evaluate(node => node === document.activeElement), true, 'Desktop resize closes the menu and moves focus to the matching desktop link');
+  const agentSkills = page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Agent skills', exact: true });
+  await page.waitForFunction(() => document.activeElement?.getAttribute('data-nav-link') === 'Agent skills');
+  assert.equal(await agentSkills.evaluate(node => node === document.activeElement), true, 'Desktop resize closes the menu and moves focus to the matching desktop link');
   assert.deepEqual(errors, []);
 
   console.log('PASS: homepage hash and route states; mobile close, escape, outside pointer and route; short viewport scrolling; desktop resize focus.');

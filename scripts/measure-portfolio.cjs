@@ -7,7 +7,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/opt/codex/cua_no
 const baseURL = process.env.PORTFOLIO_BASE_URL || 'http://localhost:3000';
 const artifacts = process.env.PORTFOLIO_ARTIFACTS || '/tmp/portfolio-measurements';
 const axePath = process.env.AXE_MODULE || '/workspace/qa-tools/node_modules/axe-core/axe.min.js';
-const routes = (process.env.PORTFOLIO_ROUTES || '/,/blogs,/blogs/reverse-proxy-ssrf-cannon,/blogs/supabase-unlimited-free,/lab/codex').split(',');
+const routes = (process.env.PORTFOLIO_ROUTES || '/,/blogs,/blogs/reverse-proxy-ssrf-cannon,/blogs/supabase-unlimited-free,/agents-skill').split(',');
 
 (async () => {
   fs.mkdirSync(artifacts, { recursive: true });

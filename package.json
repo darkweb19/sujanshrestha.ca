@@ -9,11 +9,7 @@
     "lint": "eslint",
     "test": "tsx --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "db:init": "tsx scripts/db-init.ts",
-    "db:backup": "tsx scripts/db-backup.ts",
-    "skills:sync": "tsx scripts/sync-all-skills.ts",
-    "test:e2e": "node tests/redesign-browser.cjs",
-    "start:railway": "tsx scripts/db-start.ts"
+    "test:e2e": "node tests/redesign-browser.cjs && node tests/agent-skills-browser.cjs"
   },
   "dependencies": {
     "fflate": "^0.8.3",

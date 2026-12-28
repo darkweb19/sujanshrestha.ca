@@ -1,19 +1,17 @@
 # Sujan Shrestha
 
-Personal portfolio, writing, and a persistent AI Skills Lab. Next.js 16 App Router, React 19, TypeScript, Node 24 native SQLite, and pnpm 11.
+Personal portfolio, writing, and a download page for agent skills. Next.js 16 App Router, React 19, TypeScript and pnpm 11.
 
 ## Develop
 
-Use Node 24.19.0 and pnpm 11.25.0 in the existing checkout.
+Use Node 24 and pnpm 11.25.0.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm db:init
-pnpm skills:sync
 pnpm dev
 ```
 
-The sync imports all 200 valid skill packages at the reviewed source SHA, including supporting files and licenses. It is idempotent. Development SQLite lives at `.local/portfolio.sqlite`; application reads never create or migrate databases. No secrets are needed for browsing/export. Owner imports, editing and removal require server-side credentials; see [Railway and security operations](docs/railway-sqlite.md).
+No environment variables, database or secrets are needed.
 
 ## Validate
 
@@ -22,25 +20,41 @@ pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
-# Start with SQLITE_PATH pointing to the initialized DB in production mode.
 pnpm start
 pnpm test:e2e
 ```
 
-The browser suite needs Chromium/Playwright supplied by the host (override `PLAYWRIGHT_MODULE`, `CHROMIUM_PATH`, `TOOLKIT_BASE_URL`). Public checks run without a password. To test owner workflows locally, use a development server with private fixture credentials and pass `LAB_TEST_PASSWORD` through the environment. The runner reports skipped owner checks explicitly. Production owner writes require HTTPS.
+`pnpm build` and the agent skills page need to reach `codeload.github.com`. The browser suite needs Chromium and Playwright on the machine. Override `PLAYWRIGHT_MODULE`, `CHROMIUM_PATH` or `TOOLKIT_BASE_URL` if yours are elsewhere.
 
-## Architecture
+## Agent skills
 
-- Portfolio and articles render on the server; only navigation, scheduling, copy actions and Lab interactions hydrate. No external font request or scroll-reveal dependency.
-- `lib/portfolio.ts` preserves exact career/project/education facts from the baseline. Article Markdown, resume and portrait are unchanged.
-- `lib/db` owns explicit migrations, indexed metadata queries, checked files and transactional writes. `app/api` enforces owner sessions, exact origin, CSRF, persistent rate limits and bounded imports.
-- Public catalog metadata is server-rendered and paginated; package bodies load lazily for preview/export. Managed and owner-imported skills have separate namespaces.
-- Existing browser-local imports remain recoverable through an explicit preview/backup/migration flow.
+`/agents-skill` lists every skill in [darkweb19/skills](https://github.com/darkweb19/skills) and downloads the ones you pick as a ZIP. That repository is the only source. Nothing from it is stored here.
+
+**To add, change or remove a skill, push to `darkweb19/skills`.** The site picks it up within about an hour, with no deploy.
+
+| Part | Where |
+| --- | --- |
+| Reads the GitHub archive and keeps a short-lived copy in memory | `lib/agent-skills/source.ts` |
+| List and detail data, topics | `lib/agent-skills/catalog.ts` |
+| Folder for each tool | `lib/agent-skills/tools.ts` |
+| ZIP output, bytes unchanged | `lib/agent-skills/zip.ts` |
+| Download route | `app/api/agents-skill/download` |
+| Pages and controls | `app/agents-skill`, `components/agent-skills` |
+
+You can also download from a terminal:
+
+```sh
+curl -OJ "https://sujanshrestha.ca/api/agents-skill/download?skill=a11y-audit&skill=seo-audit&tool=claude-code"
+```
+
+`tool` is `claude-code`, `codex`, `cursor`, `github-copilot` or `other`.
+
+## Structure
+
+- Portfolio and articles render on the server. Only navigation, scheduling, copy actions, project previews and the agent skills controls hydrate.
+- `lib/portfolio.ts` holds the career, project and education facts.
+- Articles are Markdown files in `app/blogs`.
 
 ## Design and evidence
 
-[Content baseline](docs/content-baseline.md) · [Two design concepts](docs/design-directions.md) · [Design system](DESIGN.md) · [Interaction contract](UX-CONTRACT.md) · [Measured verification](docs/redesign-verification.md)
-
-## Deployment
-
-Review the Dockerfile, `.dockerignore`, `railway.json` and [Railway runbook](docs/railway-sqlite.md). Use one instance, a persistent volume at `/app/data`, an explicit `SQLITE_PATH`, secure owner credentials and HTTPS. Startup migrates and seeds only an uninitialized catalog. Back up with SQLite's online backup API; test restoration separately. These files do not provision or deploy infrastructure. Do not merge or deploy this branch without owner approval.
+[Content baseline](docs/content-baseline.md) · [Design system](DESIGN.md) · [Interaction contract](UX-CONTRACT.md) · [Agent skills brief](docs/agent-skills.md) · [Redesign verification](docs/redesign-verification.md)

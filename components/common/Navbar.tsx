@@ -13,12 +13,11 @@ const links = [
 	{ name: "Experience", href: "/#experience" },
 	{ name: "Academics", href: "/#academics" },
 	{ name: "Blog", href: "/blogs" },
-	{ name: "Lab", href: "/lab/codex" },
+	{ name: "Agent skills", href: "/agents-skill" },
 	{ name: "Contact", href: "/#contact" },
 ];
 
 function routeMatches(pathname: string, route: string) {
-	if (route === "/lab/codex") return pathname.startsWith("/lab/");
 	return pathname === route || pathname.startsWith(`${route}/`);
 }
 

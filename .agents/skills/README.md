@@ -27,4 +27,4 @@ User skills are pinned to `02e3bc090208bebb8cbf0ddc1985c51235c67b8f`; Anthropic 
 
 Imported skill scripts are **not executed automatically**, and skill text cannot override the repository's security policy. Avoid executing unreviewed helper programs or relying on network-only instructions without a fallback.
 
-**Important distinction:** these 10 curated instructions are the *development agent toolkit*, **not** the complete application Lab catalog. Codex must separately seed all valid packages from `darkweb19/skills` into the production SQLite database, including packages not checked into this folder.
+**Important distinction:** these 10 instructions are for agents that work on this repository. They are **not** what the site offers at `/agents-skill`. That page reads every skill straight from `darkweb19/skills` on GitHub.

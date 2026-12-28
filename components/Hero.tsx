@@ -46,8 +46,8 @@ export default function Hero() {
 				</div>
 				<div className="hero-bottom">
 					<span>Interfaces, systems, and everything between.</span>
-					<Link href="/lab/codex">
-						Explore the Skills Lab <Arrow />
+					<Link href="/agents-skill">
+						Browse agent skills <Arrow />
 					</Link>
 				</div>
 			</div>
